@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <title>آزمایشگاه مجازی کشش مواد</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>آزمایشگاه مجازی کشش مواد</h1>
+
+  <div class="controls">
+    <label>انتخاب ماده:</label>
+    <select id="material">
+      <option value="steel">فولاد</option>
+      <option value="castiron">چدن</option>
+      <option value="aluminum">آلومینیوم</option>
+      <option value="copper">مس</option>
+      <option value="brass">برنج</option>
+      <option value="polymer">پلیمر</option>
+    </select>
+    <button id="startBtn">شروع آزمایش</button>
+    <span id="phaseLabel" class="phase">مرحله: —</span>
+  </div>
+
+  <!-- دستگاه کشش (SVG) -->
+  <div id="machine">
+    <svg id="rig" width="260" height="480">
+      <!-- ستون‌ها -->
+      <rect x="20" y="20" width="20" height="440" fill="#444"/>
+      <rect x="220" y="20" width="20" height="440" fill="#444"/>
+
+      <!-- فک‌ها -->
+      <rect id="upperJaw" x="60" y="60" width="160" height="24" rx="4" fill="#666"/>
+      <rect id="lowerJaw" x="60" y="396" width="160" height="24" rx="4" fill="#666"/>
+
+      <!-- ناحیه‌های گیرش -->
+      <rect id="gripTop" x="110" y="84" width="60" height="40" fill="#aaa"/>
+      <rect id="gripBottom" x="110" y="356" width="60" height="40" fill="#aaa"/>
+
+      <!-- ناحیه گیج -->
+      <rect id="gauge" x="125" y="124" width="30" height="232" fill="silver"/>
+      <!-- نمایش گردن‌گی -->
+      <path id="neck" d="" fill="#bdbdbd" opacity="0"/>
+    </svg>
+  </div>
+
+  <!-- نمودارها -->
+  <div class="charts">
+    <canvas id="engChart"></canvas>
+    <canvas id="forceDispChart"></canvas>
+  </div>
+
+  <!-- معرفی پایین صفحه -->
+  <footer>
+    <p>تهیه شده توسط محمد کریم احمدی<br>دانشگاه تربیت دبیر شهید رجایی تهران</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
